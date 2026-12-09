@@ -53,4 +53,6 @@ python app.py
 
 Releases are built by GitHub Actions: push a tag like `v1.0.0` and `GoalWall-Setup.exe` is attached to the release.
 
-Fonts: Bebas Neue and Inter, both under the SIL Open Font License (see `assets/fonts`).
+## License
+
+MIT, see [LICENSE](LICENSE). Fonts: Bebas Neue and Inter, both under the SIL Open Font License (see `assets/fonts`).
