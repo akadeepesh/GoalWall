@@ -1,0 +1,56 @@
+# Builds GoalWall-Setup.exe on a Windows machine.
+# Push a tag like v1.0.0 -> the installer is attached to a GitHub Release automatically.
+# Or run it by hand from the Actions tab -> the installer is under the run's "Artifacts".
+name: Build installer
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt pyinstaller
+
+      - name: Build app (PyInstaller)
+        run: >
+          pyinstaller --noconfirm --windowed --name GoalWall
+          --icon assets/icon.ico
+          --add-data "assets;assets"
+          --hidden-import pystray._win32
+          app.py
+
+      - name: Version from tag
+        shell: bash
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          [[ "$GITHUB_REF_TYPE" == "tag" ]] || V="0.0.0-dev"
+          echo "APP_VERSION=$V" >> "$GITHUB_ENV"
+
+      - name: Build installer (Inno Setup)
+        run: |
+          choco install innosetup -y --no-progress
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$env:APP_VERSION" installer.iss
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GoalWall-Setup
+          path: Output/GoalWall-Setup.exe
+
+      - name: Attach to release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Output/GoalWall-Setup.exe
