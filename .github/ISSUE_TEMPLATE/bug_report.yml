@@ -1,0 +1,42 @@
+name: Bug report
+description: Something isn't working
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: goals
+    attributes:
+      label: Your goals.txt (optional)
+      description: Paste it if the problem is about how the wallpaper looks. Remove anything private.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: GoalWall version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and screen resolution
+      placeholder: "Windows 11 23H2, 2560x1440 at 150% scaling"
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Contents of `%APPDATA%\GoalWall\goalwall.log`, if it has errors.
+      render: text
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drag an image here if it helps.

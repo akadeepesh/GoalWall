@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest an idea for GoalWall
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+      description: Describe what you're trying to do, not just the feature. "I want to see my weekly goals separately" helps more than "add tabs".
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could it work?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything you've tried instead?

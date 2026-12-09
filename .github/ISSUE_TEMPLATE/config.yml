@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Feedback, questions and showing off your wallpaper
+    url: https://github.com/akadeepesh/GoalWall/discussions
+    about: Tell us what you think or ask anything in Discussions.
+  - name: Report a security issue
+    url: https://github.com/akadeepesh/GoalWall/security/advisories/new
+    about: Please report vulnerabilities privately, not as an issue.
