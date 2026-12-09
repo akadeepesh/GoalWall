@@ -53,6 +53,12 @@ python app.py
 
 Releases are built by GitHub Actions: push a tag like `v1.0.0` and `GoalWall-Setup.exe` is attached to the release.
 
+## Feedback and contributing
+
+GoalWall is new, and feedback shapes what comes next. Tell me what works, what's confusing, or show off your wallpaper in [Discussions](https://github.com/akadeepesh/GoalWall/discussions). Found a bug? [Open an issue](https://github.com/akadeepesh/GoalWall/issues/new/choose).
+
+Want to help build it? See [CONTRIBUTING.md](CONTRIBUTING.md). Security issues go through [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT, see [LICENSE](LICENSE). Fonts: Bebas Neue and Inter, both under the SIL Open Font License (see `assets/fonts`).
