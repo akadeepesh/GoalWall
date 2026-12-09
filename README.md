@@ -1,36 +1,56 @@
 # GoalWall
 
-Your goals file becomes your wallpaper. Edit `goals.txt`, press save, and the wallpaper updates within a second.
+**Your aims, always in sight.** Write your goals in a text file. Press save and they're on your wallpaper.
 
-## Setup (Windows, one time)
+![GoalWall preview](docs/preview.png)
+
+## Install (Windows)
+
+1. Download **GoalWall-Setup.exe** from [Releases](https://github.com/akadeepesh/goalwall/releases/latest).
+2. Run it and click through. It doesn't need admin rights.
+3. Notepad opens with your aims file. Write your aims, press **Ctrl + S**, and look at your desktop.
+
+> Windows may show "Windows protected your PC" because the installer isn't code-signed yet. Click **More info → Run anyway**.
+
+## Editing your aims later
+
+Use whichever is easiest:
+- Press **Ctrl + Alt + G** anywhere.
+- Search **"Edit my aims"** in the Start menu.
+- Click the **GoalWall icon** in the tray, next to the clock.
+
+## Writing aims
+
+```
+# 2027                                  the big title
+## Career                               a small section label
+Make ContextZip reach 10k people
+Sell 100 copies of Siyahi @ 2027-12-31  shows "387 DAYS LEFT"
+x Launch my portfolio                   an x at the start marks it done
+// a note to self                       hidden from the wallpaper
+```
+
+Long aims wrap onto a second line, and long lists shrink to fit.
+
+## Tray menu
+
+- **Change background…**: use any photo. GoalWall puts your aims on the emptier side automatically, or you can choose **Text side → Left / Right**.
+- **Start with Windows**: turn starting at login on or off.
+- **Quit and restore my old wallpaper**: puts back the wallpaper you had before GoalWall.
+
+Uninstalling also restores your old wallpaper. Your aims file stays in `%APPDATA%\GoalWall`.
+
+## Is it heavy?
+
+No. GoalWall sleeps until you save the file, so it uses no CPU in the meantime. It doesn't use AI, needs no account and doesn't connect to the internet.
+
+## Run from source
 
 ```bash
-pip install pillow
-python goalwall.py            # renders once to check it works
-python goalwall.py --install  # runs silently at every login, starting now
+pip install -r requirements.txt
+python app.py
 ```
 
-Then edit `goals.txt` in any editor and save.
+Releases are built by GitHub Actions: push a tag like `v1.0.0` and `GoalWall-Setup.exe` is attached to the release.
 
-To stop it: `python goalwall.py --uninstall`. To swap the background, replace `background.png`.
-
-## goals.txt syntax
-
-```
-# AIMS                                   big title (first # line)
-## Building                              small red section label
-Make ContextZip reach 10k people @ 2026-12-31   goal + "22 DAYS LEFT"
-x Launch the portfolio                   done: dimmed + struck through
-// a comment                             ignored
-```
-
-## Resource usage
-
-`--watch` asks Windows to notify it when the folder changes, then sleeps inside the kernel. It uses no CPU while you're not editing, wakes once an hour to check whether the date changed, and uses about 25 MB of RAM. A render takes under a second.
-
-## Tweaks
-
-Every setting is at the top of `goalwall.py`: the text area (`AREA_RIGHT = 0.46` keeps the text off the portrait), font files, sizes, colours, glow and the "updated" footer.
-Errors are written to `goalwall.log`.
-
-Fonts: Bebas Neue and Inter, both under the SIL Open Font License.
+Fonts: Bebas Neue and Inter, both under the SIL Open Font License (see `assets/fonts`).
